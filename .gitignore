@@ -1,6 +1,7 @@
 *.log
 .DS_Store
 .env
+.php-cs-fixer.cache
 /auth.json
 /node_modules
 /public/cache
