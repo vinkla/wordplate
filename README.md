@@ -111,6 +111,18 @@ To learn more about managing environment variables in WordPlate, you can refer t
 - [Environment Variable Types](https://laravel.com/docs/13.x/configuration#environment-variable-types)
 - [Retrieving Environment Configuration](https://laravel.com/docs/13.x/configuration#retrieving-environment-configuration)
 
+### Home URL
+
+When `WP_HOME` isn't set, WordPlate uses the host of the current request as the home URL. This is convenient during development, but the host header is sent by the client and can't be trusted. A forged header could, for example, make WordPress send a password reset link that points to another domain.
+
+For that reason the fallback only works for `localhost`, `127.0.0.1` and domains ending in `.localhost` or `.test`. Any other host throws an exception. Always set `WP_HOME` in the `.env` file on staging and production servers:
+
+```
+WP_HOME=https://example.com
+```
+
+We also recommend configuring your web server to reject requests with an unknown host.
+
 ### Salt Keys
 
 It's important to add salt keys to your environment file. These keys are used to encrypt sensitive data, such as user sessions, and help to ensure the security of your application.
