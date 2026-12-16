@@ -46,8 +46,14 @@ if (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROT
     $_SERVER['HTTPS'] = 'on';
 }
 
-// Set the home URL to the current domain.
-define('WP_HOME', env('WP_HOME', Request::createFromGlobals()->getSchemeAndHttpHost()));
+// Without WP_HOME, only local hosts may fall back to the current domain.
+// The empty pattern keeps WP-CLI working, which has no host at all.
+if (! env('WP_HOME')) {
+    Request::setTrustedHosts(['^$', '^localhost$', '^127\.0\.0\.1$', '\.localhost$', '\.test$']);
+}
+
+// Set the home URL.
+define('WP_HOME', env('WP_HOME') ?: Request::createFromGlobals()->getSchemeAndHttpHost());
 
 // Set the WordPress directory path.
 define('WP_SITEURL', env('WP_SITEURL', sprintf('%s/%s', WP_HOME, env('WP_DIR', 'wordpress'))));
